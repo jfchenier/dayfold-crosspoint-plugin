@@ -7,10 +7,10 @@
     "url": "{cfg.server}/opds?token={token}",
     "format": "xml",
     "item": "entry",
-    "resolve_urls": true,
     "fields": { "title": "title", "author": "name", "id": "id", "url": "link@href" }
   },
   "download": {
+    "url": "{cfg.server}{url}",
     "dest_dir": "/News",
     "filename": "{title}.epub"
   }
