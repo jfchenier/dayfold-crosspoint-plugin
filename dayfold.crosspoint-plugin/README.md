@@ -13,7 +13,12 @@ them to your reader.
 4. On the reader, open **Home > Plugins > Dayfold**, pick an edition and download it. Editions are listed by
    title, so the newest is at the bottom.
 
-On CrossSmudge, **Today's Paper** on Home then opens the newest edition in that folder and deletes old ones.
+On CrossSmudge, leave **Show Today's Paper on the Home menu** ticked when you save. Saving then writes
+`/.crosssmudge/daily-paper.json`, and **Today's Paper** on Home opens the newest edition in that folder,
+or this catalog when today's edition is missing, and deletes old editions.
+
+If your server sits behind a sign-in page (for example a single sign-on proxy), give the plugin an address
+that reaches Dayfold directly. Dayfold checks the feed token itself.
 
 ## Privacy
 

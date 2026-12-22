@@ -3,7 +3,7 @@
   "title": "Dayfold",
   "description": "Browse and download Dayfold newspaper editions",
   "author": "CrossSmudge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mount": "settings",
   "files": [
     "manifest.json",

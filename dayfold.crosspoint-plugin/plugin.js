@@ -1,6 +1,9 @@
 // Dayfold setup card on the reader's Settings web page. It saves the server
 // address in config.json and the feed token in token.json, both inside this
-// plugin's folder; the on-reader catalog (device.json) reads them.
+// plugin's folder; the on-reader catalog (device.json) reads them. On
+// CrossSmudge it can also turn on Today's Paper on the Home menu, which opens
+// the newest edition in the download folder, or this catalog when today's
+// edition is missing.
 CrossPoint.registerPlugin((container, api) => {
   const heading = document.createElement('h2');
   heading.textContent = 'Dayfold';
@@ -24,11 +27,17 @@ CrossPoint.registerPlugin((container, api) => {
   const token = field('Feed token', 'password');
   const folder = field('Download folder', 'text');
   folder.input.value = '/News';
+  const paper = document.createElement('label');
+  const paperBox = document.createElement('input');
+  paperBox.type = 'checkbox';
+  paperBox.checked = true;
+  paper.append(paperBox, ' Show Today\u2019s Paper on the Home menu (CrossSmudge)');
+  paper.style.display = 'block';
 
   const button = document.createElement('button');
   button.textContent = 'Save';
   const message = document.createElement('p');
-  container.append(heading, help, server.wrap, token.wrap, folder.wrap, button, message);
+  container.append(heading, help, server.wrap, token.wrap, folder.wrap, paper, button, message);
 
   const b64 = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
 
@@ -52,8 +61,14 @@ CrossPoint.registerPlugin((container, api) => {
     try {
       await api.writeFile(`${api.dir}/config.json`, b64(JSON.stringify({ server: address, dest_dir: dest })));
       await api.writeFile(`${api.dir}/token.json`, b64(JSON.stringify({ token: secret })));
+      if (paperBox.checked) {
+        // Read by CrossSmudge's Today's Paper; other firmware ignores it.
+        await api.writeFile('/.crosssmudge/daily-paper.json', b64(JSON.stringify({ folder: dest, plugin: 'dayfold' })));
+      }
       token.input.value = '';
-      message.textContent = 'Saved. Open Home > Plugins > Dayfold on the reader.';
+      message.textContent = paperBox.checked
+        ? 'Saved. Today\u2019s Paper shows on the Home menu the next time you open it.'
+        : 'Saved. Open Home > Plugins > Dayfold on the reader.';
     } catch (error) {
       message.textContent = error.message || 'Saving failed';
     } finally {
